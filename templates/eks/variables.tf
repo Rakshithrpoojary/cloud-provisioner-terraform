@@ -1,3 +1,9 @@
+
+variable "target_role_arn" {
+  description = "IAM role ARN to assume for EKS provisioning"
+  type        = string
+}
+
 variable "cluster_name" {
   description = "EKS cluster name"
   type        = string
@@ -108,10 +114,12 @@ variable "cluster_logging_enabled" {
   type        = bool
   default     = true
 }
+
 variable "aws_region" {
   description = "AWS region where the EKS cluster will be created"
   type        = string
 }
+
 variable "remote_access_enabled" {
   description = "Enable SSH access to worker nodes"
   type        = bool
@@ -129,3 +137,4 @@ variable "remote_access_security_group_id" {
   type        = string
   default     = null
 }
+
