@@ -94,7 +94,17 @@ pipeline {
        			 }
   		  }
 	}
-        stage('Approval') {
+	stage('Archive Terraform Plan') {
+    steps {
+        dir(params.CONFIG_PATH) {
+            archiveArtifacts(
+                artifacts: 'tfplan.json',
+                fingerprint: true,
+                onlyIfSuccessful: false
+            )
+        }
+    }
+}        stage('Approval') {
             steps {
                 input(
                     message: 'Review the Terraform plan in the build console. Approve to create or modify AWS resources.',
