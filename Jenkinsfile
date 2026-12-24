@@ -85,13 +85,15 @@ pipeline {
         }
 
         stage('Display Plan') {
-            steps {
-                dir(params.CONFIG_PATH) {
-                    sh 'terraform show -no-color tfplan'
-                }
-            }
-        }
-
+ 	   steps {
+      		  dir(params.CONFIG_PATH) {
+           		 sh '''
+              		  terraform show -no-color tfplan
+              		  terraform show -json tfplan > tfplan.json
+           		 '''
+       			 }
+  		  }
+	}
         stage('Approval') {
             steps {
                 input(
