@@ -105,14 +105,15 @@ pipeline {
        		 }
    	    }
 	}
-        stage('Approval') {
-            steps {
-                input(
-                    message: 'Review the Terraform plan in the build console. Approve to create or modify AWS resources.',
-                    ok: 'Approve and Apply'
-                )
-            }
-        }
+       stage('Approval') {
+    		steps {
+       		 input(
+           		 id: 'CloudProvisionerApproval',
+           		 message: 'Waiting for approval from Cloud Provisioner UI.',
+           		 ok: 'Approve and Apply'
+        	)
+    	}
+	}
 
         stage('Terraform Apply') {
             steps {
