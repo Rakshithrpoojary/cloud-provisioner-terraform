@@ -11,7 +11,7 @@ pipeline {
     parameters {
         string(
             name: 'CONFIG_PATH',
-            defaultValue: 'configurations/451971655911/ap-south-1/cloud-provisioner-test',
+            defaultValue: 'configurations/826288092166/ap-south-1/cloud-provisioner-test',
             description: 'Path to the EKS Terraform configuration'
         )
 
